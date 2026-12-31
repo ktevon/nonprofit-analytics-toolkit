@@ -43,6 +43,10 @@ Python scripts that use the synthetic charity dataset (see **synthetic_charity_d
 
 An R script that fits a logarithmic decay curve to data points—useful when extrapolating short- or medium-term retention rates to long-term retention rates. 
 
+**manual_vs_ml_segmentation.py**
+
+This script compares traditional rule-based donor segmentation (RFM) against a machine learning approach using the synthetic charity dataset (see **synthetic_charity_dataset_fix_attempt3.py** below). Using historical single-gift transactions (2016–2020) to predict future five-year donor value (2021–2025), it benchmarks a mutually exclusive, tier-based manual RFM schema against a Tweedie Loss XGBoost regressor trained on engineered behavioural features—including gift amount slope, inter-gift interval variability, seasonality, and peak gift capacity. Finally, the pipeline evaluates both approaches head-to-head on an unseen 20% test set via cumulative revenue (lift) curves and interprets the model's predictions using SHAP beeswarm plots.
+
 **salesforce_rfm_segmentation_pipeline.r**
 
 A fully anonymised R script demonstrating how to automate an RFM segmentation workflow using Salesforce data. The script retrieves supporter and transaction data via the Salesforce Bulk 1.0 API, calculates RFM scores, applies k‑means clustering to generate donor segments, and writes the resulting segment labels back to Salesforce. All sensitive information (credentials, endpoints, and IDs) has been removed and/or replaced with placeholders.
